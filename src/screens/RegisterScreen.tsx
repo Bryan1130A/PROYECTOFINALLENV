@@ -10,13 +10,13 @@ import { ButtonComponent } from '../components/ButtonComponent';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { User } from '../navigator/StackNavigator';
 
-//interface para las propiedades
+
 interface Props {
     users: User[];
     addUser: (user: User) => void;
 }
 
-//interface para el formulario de registro
+
 interface FormRegister {
     name: string;
     username: string;
@@ -26,7 +26,7 @@ interface FormRegister {
 }
 
 export const RegisterScreen = ({ users, addUser }: Props) => {
-    //hook useState para manejar el estado del formulario
+    
     const [formRegister, setFormRegister] = useState<FormRegister>({
         name: '',
         username: '',
@@ -35,49 +35,49 @@ export const RegisterScreen = ({ users, addUser }: Props) => {
         direction: ''
     });
 
-    //hook useNavigation para navegar entre pantallas
+    
     const navigation = useNavigation();
 
-    //función para modificar el estado del formulario
+    
     const changeForm = (property: string, value: string): void => {
         setFormRegister({ ...formRegister, [property]: value });
     }
 
-    //función para verificar si existe el usuario
+    
     const verifyUsername = (): User | undefined => {
         const existUsername = users.find(user => user.username === formRegister.username);
         return existUsername;
     }
 
-    //función para generar los ids de los nuevos usuarios
+    
     const getIdUser = (): number => {
         return users.length + 1;
     }
 
-    // Validaciones
+    
     const validateFields = (): string | null => {
         for (const [key, value] of Object.entries(formRegister)) {
             if (value.trim() === '') {
                 return `Por favor, complete el campo: ${key.charAt(0).toUpperCase() + key.slice(1)}`;
             }
         }
-        // Validar formato de correo electrónico
+        
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(formRegister.email)) {
             return 'Ingrese un correo electrónico válido';
         }
-        // Validar longitud mínima de contraseña
+        
         if (formRegister.password.length < 6) {
             return 'La contraseña debe tener al menos 6 caracteres';
         }
-        // Validar longitud mínima de usuario
+        
         if (formRegister.username.length < 8) {
             return 'El usuario debe tener al menos 8 caracteres';
         }
         return null;
     };
 
-    //función permitir registro
+    
     const handleSignUp = (): void => {
         const errorMsg = validateFields();
         if (errorMsg) {
@@ -85,13 +85,13 @@ export const RegisterScreen = ({ users, addUser }: Props) => {
             return;
         }
 
-        //Validar que no exista el usuario
+        
         if (verifyUsername() !== undefined) {
             Alert.alert('Error', 'El usuario ya existe');
             return;
         }
 
-        //Crear el nuevo usuario (objeto)
+        
         const newUser: User = {
             id: getIdUser(),
             name: formRegister.name,
@@ -101,7 +101,7 @@ export const RegisterScreen = ({ users, addUser }: Props) => {
             direction: formRegister.direction,
         };
 
-        //Agregar el nuevo usuario en el arreglo
+        
         addUser(newUser);
         Alert.alert('Éxito', 'Usuario registrado correctamente');
         navigation.goBack();

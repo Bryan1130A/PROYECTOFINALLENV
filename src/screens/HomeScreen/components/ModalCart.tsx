@@ -17,13 +17,13 @@ interface Props {
     visible: boolean;
     setShowModal: () => void;
     cart: Cart[];
-    onBuy: () => void; // ✅ nueva prop
+    onBuy: () => void; 
 }
 
 export const ModalCart = ({ visible, setShowModal, cart, onBuy }: Props) => {
     const { width } = useWindowDimensions();
 
-    // Calcular total a pagar
+    
     const totalPay = (): number => {
         return cart.reduce((acc, product) => acc + product.total, 0);
     };
@@ -44,7 +44,7 @@ export const ModalCart = ({ visible, setShowModal, cart, onBuy }: Props) => {
                         </View>
                     </View>
 
-                    {/* Mostrar mensaje si carrito vacío */}
+                    
                     {cart.length === 0 ? (
                         <Text style={{ textAlign: 'center', marginVertical: 20, color: '#555' }}>
                             El carrito está vacío 🛒
@@ -101,7 +101,7 @@ export const ModalCart = ({ visible, setShowModal, cart, onBuy }: Props) => {
                         </>
                     )}
 
-                    {/* Botón Comprar */}
+                    
                     <TouchableOpacity
                         style={{
                             ...styles.buttonAddCart,

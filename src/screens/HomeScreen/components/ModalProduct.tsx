@@ -5,13 +5,13 @@ import { Product } from '../HomeScreen';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { PRIMARY_COLOR } from '../../../commons/constants';
 
-// interface para las propiedades
+
 interface Props {
     visible: boolean;
     item: Product;
     setShowModal: () => void;
     updateStock: (id: number, quantity: number) => void;
-    isInCart: boolean; // <- NUEVA PROP
+    isInCart: boolean; 
 }
 
 export const ModalProduct = ({ visible, item, setShowModal, updateStock, isInCart }: Props) => {
@@ -19,7 +19,7 @@ export const ModalProduct = ({ visible, item, setShowModal, updateStock, isInCar
     const [quantity, setQuantity] = useState<number>(1);
 
     const handleAddCart = () => {
-        if (isInCart) return; // Evita agregar duplicados
+        if (isInCart) return; 
         updateStock(item.id, quantity);
         setShowModal();
         setQuantity(1);
@@ -83,7 +83,7 @@ export const ModalProduct = ({ visible, item, setShowModal, updateStock, isInCar
                                     onPress={handleAddCart}
                                     style={[
                                         styles.buttonAddCart,
-                                        isInCart && { backgroundColor: 'gray' } // deshabilita si ya está en el carrito
+                                        isInCart && { backgroundColor: 'gray' } 
                                     ]}
                                     disabled={isInCart}
                                 >

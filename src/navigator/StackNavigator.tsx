@@ -5,7 +5,7 @@ import { RegisterScreen } from '../screens/RegisterScreen';
 import { useState } from 'react';
 import { HomeScreen } from '../screens/HomeScreen/HomeScreen';
 
-//interface para los objetos de mi arreglo users
+
 export interface User {
     id: number;
     name: string;
@@ -15,7 +15,7 @@ export interface User {
     direction: string;
 }
 
-//arreglo con la lista de usuarios
+
 const users: User[] = [
     { id: 1, name: 'Andy  Alquinga', username: 'aalquinga', password: '123456', email: 'aalquinga@gmail.com', direction: 'Av.Napo' },
     { id: 2, name: 'Adrian Faz', username: 'Adrianfaz', password: '654321', email: 'adrianfaz@gmail.com', direction: 'Av.Martha Bucaram' },
@@ -25,12 +25,12 @@ const users: User[] = [
 const Stack = createStackNavigator();
 
 export const StackNavigator = () => {
-    //hook useState permitir gestionar el estado del arreglo de usuarios
+    
     const [listUsers, setListUsers] = useState<User[]>(users);
 
-    //función para agregar nuevos usuarios al arreglo (listUsers)
+    
     const addUser = (user: User) => {
-        //modificar el estado del arreglos
+        
         setListUsers([...listUsers, user]);
     }
 

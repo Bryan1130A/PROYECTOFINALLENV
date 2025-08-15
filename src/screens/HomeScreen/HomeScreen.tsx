@@ -7,7 +7,7 @@ import { CardProduct } from './components/CardProduct';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { ModalCart } from './components/ModalCart';
 
-// Interfaces
+
 export interface Product {
     id: number;
     name: string;
@@ -59,7 +59,7 @@ export const HomeScreen = () => {
         const exists = cart.find(item => item.id === id);
 
         if (exists) {
-            // Si ya existe, actualiza cantidad y total
+            
             const updatedCart = cart.map(item =>
                 item.id === id
                     ? {
@@ -104,7 +104,7 @@ export const HomeScreen = () => {
                 />
             </BodyComponent>
 
-            {/* 🛒 Botón flotante del carrito */}
+            
             {cart.length > 0 && (
                 <TouchableOpacity
                     style={styles.floatingCartIcon}
@@ -119,7 +119,7 @@ export const HomeScreen = () => {
                 visible={showModal}
                 setShowModal={() => setShowModal(!showModal)}
                 cart={cart}
-                onBuy={handleBuy} // Nuevo botón comprar
+                onBuy={handleBuy} 
             />
         </View>
     );

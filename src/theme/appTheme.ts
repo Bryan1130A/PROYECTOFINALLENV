@@ -2,13 +2,13 @@ import { StyleSheet } from "react-native";
 import { PRIMARY_COLOR, SECONDARY_COLOR, TERTIARY_COLOR } from "../commons/constants";
 
 export const styles = StyleSheet.create({
-    // General container
+    
     container: {
         flex: 1,
         backgroundColor: '#f9fafb',
     },
 
-    // Logo
+    
     logoContainer: {
         alignItems: 'center',
         marginBottom: 20,
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
         resizeMode: 'contain',
     },
 
-    // Título de bienvenida
+    
     titleWelcome: {
         fontSize: 26,
         fontWeight: '600',
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
         marginBottom: 10,
     },
 
-    // Texto descriptivo
+    
     textDescription: {
         fontSize: 16,
         fontWeight: '400',
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
         paddingBottom: 10,
     },
 
-    // Formulario
+    
     containerForm: {
         backgroundColor: '#ffffff',
         marginHorizontal: 20,
@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
         marginTop: 15,
     },
 
-    // Modal
+    
     containerModal: {
         flex: 1,
         backgroundColor: 'rgba(0,0,0,0.4)',
